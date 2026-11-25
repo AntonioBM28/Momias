@@ -37,7 +37,8 @@ public class PauseMenu : MonoBehaviour
         if (GameManager.Instance == null) return;
         var state = GameManager.Instance.CurrentState;
 
-        if (Input.GetKeyDown(pauseKey))
+        bool tactilPausa = MobileInput.Activo && MobileInput.Instance.PausaDown;
+        if (Input.GetKeyDown(pauseKey) || tactilPausa)
         {
             if (state == GameManager.GameState.Playing || state == GameManager.GameState.Paused)
             {

@@ -1395,7 +1395,7 @@ MonoBehaviour:
   sfxPickupCorazon: {fileID: 0}
   sfxCampanaSagrada: {fileID: 8300000, guid: 0283a634b8e749a287db2877f5f209f6, type: 3}
   sfxUIClick: {fileID: 0}
-  sfxDanoDiego: {fileID: 0}
+  sfxDanoDiego: {fileID: 8300000, guid: cb39fb9bd8bb6f1408c1701e2d63abb9, type: 3}
   musicFadeDuration: 1
 --- !u!4 &833127061
 Transform:

@@ -24,7 +24,22 @@ public class SacredBell : MonoBehaviour
 
     private void Update()
     {
-        if (!jugadorCerca || recogida || !Input.GetKeyDown(KeyCode.E)) return;
+        // Tap/click sobre el sprite mundial de la campana (sirve tanto para touch como mouse).
+        // Ignora si el click cae sobre un elemento de UI para no interferir con botones.
+        bool tapSobreCampana = false;
+        if (Input.GetMouseButtonDown(0))
+        {
+            bool sobreUI = UnityEngine.EventSystems.EventSystem.current != null
+                        && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+            if (!sobreUI && Camera.main != null)
+            {
+                Vector2 worldPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Collider2D hit = Physics2D.OverlapPoint(worldPoint);
+                if (hit != null && hit.gameObject == gameObject) tapSobreCampana = true;
+            }
+        }
+
+        if (!jugadorCerca || recogida || (!Input.GetKeyDown(KeyCode.E) && !tapSobreCampana)) return;
 
         recogida = true;
         Debug.Log("[CampanaSagrada] Campana recogida. Nivel 1 completado.");

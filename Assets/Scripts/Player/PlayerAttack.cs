@@ -54,7 +54,20 @@ public class PlayerAttack : MonoBehaviour
     {
         if (!controller.PuedeActuar) return;
 
-        bool quiereAtacar = Input.GetKeyDown(KeyCode.J) || Input.GetMouseButtonDown(0);
+        // Click izquierdo: ignorar si el puntero esta sobre un elemento de UI (evita que un
+        // tap sobre el boton "Pausa" o similar dispare el campanazo).
+        bool clickValido = Input.GetMouseButtonDown(0)
+            && !(UnityEngine.EventSystems.EventSystem.current != null
+                 && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject());
+
+        // En modo tactil ignoramos el click del mouse por completo (el boton "Atacar" lo
+        // dispara via MobileInput y el click puede venir de un touch residual).
+        if (MobileInput.Activo) clickValido = false;
+
+        bool quiereAtacar = Input.GetKeyDown(KeyCode.J)
+                          || clickValido
+                          || (MobileInput.Activo && MobileInput.Instance.AtaqueDown);
+
         if (quiereAtacar && Time.time - ultimoAtaque >= cooldown)
         {
             Atacar();

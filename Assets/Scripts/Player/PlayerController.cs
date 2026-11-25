@@ -59,15 +59,22 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        movimientoX = Input.GetAxisRaw("Horizontal");
+        // Input unificado ADITIVO: teclado siempre lee; joystick suma solo si esta activo.
+        // El joystick pisa al teclado solo cuando esta siendo usado (abs > 0.01), para no
+        // bloquear WASD/flechas cuando el jugador tiene teclado conectado.
+        float teclado = Input.GetAxisRaw("Horizontal");
+        float joystick = MobileInput.Activo ? MobileInput.Instance.Horizontal : 0f;
+        movimientoX = Mathf.Abs(joystick) > 0.01f ? joystick : teclado;
 
         bool quiereAgacharse = Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow);
+        if (MobileInput.Activo) quiereAgacharse = quiereAgacharse || MobileInput.Instance.Agachado;
         SetAgachado(quiereAgacharse);
 
-        // Salto con Espacio o W
+        // Salto con Espacio o W (o boton tactil)
         bool quiereSaltar = Input.GetKeyDown(KeyCode.Space)
                          || Input.GetKeyDown(KeyCode.W)
-                         || Input.GetKeyDown(KeyCode.UpArrow);
+                         || Input.GetKeyDown(KeyCode.UpArrow)
+                         || (MobileInput.Activo && MobileInput.Instance.SaltoDown);
         if (quiereSaltar && IsGrounded && !IsCrouching)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, fuerzaSalto);
