@@ -65,10 +65,9 @@ public class MainMenu : MonoBehaviour
             SaveSystem.LimpiarPartida();  // asegura arranque limpio
             GameManager.Instance.GoToFirstLevel();
         }
-    }
         else
         {
-            // Fallback sin GameManager
+            SaveSystem.LimpiarPartida();
             UnityEngine.SceneManagement.SceneManager.LoadScene("Nivel1_Museo");
         }
     }
