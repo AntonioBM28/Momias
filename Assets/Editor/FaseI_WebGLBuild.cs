@@ -19,6 +19,7 @@ public static class FaseI_WebGLBuild
     private static readonly string[] ESCENAS_EN_ORDEN = new string[]
     {
         "Assets/Scenes/Menu.unity",
+        "Assets/Scenes/Historia.unity",      // cutscenes (intro, interludios, final) de Antonio
         "Assets/Scenes/Nivel1_Museo.unity",
         "Assets/Scenes/Nivel2_Alhondiga.unity",
         "Assets/Scenes/Nivel3_Callejones.unity",

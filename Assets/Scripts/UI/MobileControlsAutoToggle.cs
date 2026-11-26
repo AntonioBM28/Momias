@@ -13,7 +13,13 @@ public class MobileControlsAutoToggle : MonoBehaviour
 
     void Start()
     {
-        bool esMobile = Application.isMobilePlatform || Screen.width < anchoMaximoDesktopParaMobile;
+        // Deteccion robusta para WebGL: en navegador Screen.width casi siempre da 1280
+        // (resolucion del canvas), asi que lo principal es si el dispositivo soporta touch.
+        // - Celular real o emulador de celular (DevTools): touchSupported = true.
+        // - PC/laptop sin touch: false -> controles ocultos, teclado funciona.
+        bool esMobile = Application.isMobilePlatform
+                     || Input.touchSupported
+                     || Screen.width < anchoMaximoDesktopParaMobile;
         Aplicar(esMobile);
     }
 
